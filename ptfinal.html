@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum Akhir JS</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fff;
+        display: grid;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container{
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2{
+        text-align: center;
+        color: #000;
+        margin-bottom: 20px;
+    }
+
+    form{
+        display: grid;
+        gap: 12px;
+    }
+
+    label {
+        font-weight: bold;
+        font-size: 14px;
+        color: #444;
+    }
+
+    input{
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    button {
+        background-color: #0056b3;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover{
+        background-color: #0056b3;
+    }
+
+    input:focus{
+        border-color: #0056b3;
+        outline: none;
+        box-shadow: 0 0 5px rgba(0,123,225,0.3);
+    }
+
+    #pesan{
+        text-align: center;
+        margin-top: 12px;
+        font-size: 14px;
+    }
+    
+</style>
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+
+        <form action="formLogin">
+            <label for="username">username</label>
+            <input type="text" name="user" id="username" placeholder="Masukkan username">
+
+            <label for="password">password</label>
+            <input type="password" name="password" id="password" placeholder="Masukkan password">
+
+            <button type="submit" id="btnLogin"> Masuk</button>
+        </form>
+
+        <P id="Pesan"></P>
+    </div>
+
+    <script>
+        let form = document.getElementById("formLogin");
+        let username = document.getElementById("username");
+        let password = document.getElementById("password");
+        let pesan = document.getElementById("pesan");
+        let btn = document.getElementById("btn");
+
+
+        //efek Hover
+        btn.addEventListener("mouseover", () => btn.style.backgroundColor = "#28a745")
+        btn.addEventListener("mouseout", () => btn.style.backgroundColor = "#007bff                                                                                                                                                                                                                                     ")
+
+        //event submit form
+        form.addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const user = username.value.trim();
+            const password = password.value.trim();
+
+            if(user ==="" || pass ===""){
+                pesan.textContent= "Username dan Password wajib disini";
+                pesan.style.color = "red";
+            }
+            else if(pass.length < 6) {
+                pesan.textContent = "Password minimal 6 karakter"
+                pesan.style.color = "orange"
+            }
+            else if(user === "admin" && pass === "123456") {
+                pesan.textContent = "Login Berhasil"
+                pesan.style.color = "green"
+                alert("Login Berhasil")
+                form.reset();
+            }
+            else{
+                pesan.textContent = "Username atau Password Salah"
+                pesan.style.color = "red"
+            }
+        })
+
+    </script>
+</body>
+</html>
